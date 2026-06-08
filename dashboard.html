@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+  :root{
+    --ink:#13242b; --slate:#5b6b70; --line:#e4e9ea; --paper:#f7f5f0; --card:#ffffff;
+    --teal:#0f6e6e; --teal-dk:#0a4f4f; --amber:#c9821a; --red:#b8362f; --green:#2f7d52;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'IBM Plex Sans',sans-serif;background:var(--paper);color:var(--ink);
+       width:1280px;padding:26px 30px 20px}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;
+        border-bottom:2.5px solid var(--ink);padding-bottom:12px;margin-bottom:16px}
+  .title{font-family:'Fraunces',serif;font-size:27px;font-weight:600;letter-spacing:-.3px}
+  .sub{font-size:12.5px;color:var(--slate);margin-top:3px;letter-spacing:.2px}
+  .q{text-align:right;font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:var(--teal-dk);max-width:430px;line-height:1.35}
+  .qlab{font-family:'IBM Plex Sans';font-style:normal;font-size:9.5px;letter-spacing:1.5px;
+        text-transform:uppercase;color:var(--slate);display:block;margin-bottom:3px;font-weight:600}
+
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:13px 15px;position:relative}
+  .kpi .v{font-family:'Fraunces',serif;font-size:31px;font-weight:600;line-height:1}
+  .kpi .l{font-size:10.5px;color:var(--slate);margin-top:7px;line-height:1.3;font-weight:500}
+  .kpi .n{font-size:9.5px;color:#9aa6a8;margin-top:4px}
+  .kpi.alert{border-color:#e7c4c1;background:#fdf6f5}
+  .kpi.alert .v{color:var(--red)}
+  .kpi.alert::before{content:"SAFETY FLAG";position:absolute;top:11px;right:13px;font-size:8px;
+        font-weight:700;letter-spacing:.8px;color:var(--red);background:#f6e0de;padding:2px 6px;border-radius:4px}
+  .kpi .tag{position:absolute;top:11px;right:13px;font-size:8px;font-weight:700;letter-spacing:.8px;
+        color:var(--teal-dk);background:#dcebe9;padding:2px 6px;border-radius:4px}
+
+  .grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:14px 16px 12px}
+  .ph{font-size:12.5px;font-weight:700;letter-spacing:.2px;margin-bottom:2px}
+  .pk{font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:11px}
+  .anno{font-size:9.8px;color:var(--slate);font-style:italic;line-height:1.34;margin-top:11px;border-top:1px dashed var(--line);padding-top:8px}
+
+  .loop{margin-bottom:13px}
+  .loop .lt{display:flex;justify-content:space-between;font-size:11px;font-weight:600;margin-bottom:5px}
+  .loop .lt span:last-child{color:var(--red);font-weight:700}
+  .bar{height:18px;background:#eef2f2;border-radius:4px;overflow:hidden;display:flex}
+  .bar .ok{background:var(--teal);height:100%}
+  .bar .bad{background:var(--red);height:100%}
+  .barlab{display:flex;justify-content:space-between;font-size:9px;color:var(--slate);margin-top:3px}
+
+  .doc{display:flex;flex-direction:column;gap:13px;margin-top:2px}
+  .meter .ml{display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;font-weight:600}
+  .track{height:9px;background:#eef2f2;border-radius:5px;overflow:hidden}
+  .fill{height:100%;border-radius:5px}
+  .small{font-size:9px;color:var(--slate);margin-top:4px}
+
+  .eq{display:flex;flex-direction:column;gap:9px}
+  .eqrow .er{display:flex;justify-content:space-between;font-size:10.5px;font-weight:600;margin-bottom:4px}
+  .stack{height:15px;border-radius:4px;overflow:hidden;display:flex;font-size:8.5px;color:#fff;font-weight:600;line-height:15px}
+  .seg{text-align:center}
+  .gap{background:#fbe7d4;border:1px solid #e8c79a;border-radius:6px;padding:7px 9px;margin-top:3px}
+  .gap b{color:var(--amber)}
+  .gap .gv{font-family:'Fraunces',serif;font-size:18px;font-weight:600;color:var(--amber)}
+
+  .spark{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:6px}
+  .spark .b{flex:1;background:linear-gradient(180deg,#2a8f8f,#0f6e6e);border-radius:2px 2px 0 0;min-height:2px}
+  .spark .b.last{background:#9bbfbf}
+  .sl{display:flex;justify-content:space-between;font-size:8.5px;color:var(--slate);margin-top:4px}
+
+  .foot{margin-top:13px;background:#eef2f2;border-radius:7px;padding:9px 14px;font-size:10px;color:var(--slate);line-height:1.4}
+  .foot b{color:var(--ink)}
+</style>
+</head>
+<body>
+  <div class="head">
+    <div>
+      <div class="title">TeleClinic &mdash; Clinical Governance Review</div>
+      <div class="sub">National Telemedicine Platform &nbsp;&bull;&nbsp; Month 3 &nbsp;&bull;&nbsp; Feb&ndash;Apr 2026 &nbsp;&bull;&nbsp; 12 districts &bull; 41 clinicians &bull; 807 consultations delivered</div>
+    </div>
+    <div class="q"><span class="qlab">Governing question</span>Is the platform delivering safe, quality care &mdash; and for whom?</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="tag">VOLUME</div><div class="v">807</div><div class="l">Consultations delivered</div><div class="n">of 1,114 booked &middot; 709 unique patients</div></div>
+    <div class="kpi"><div class="tag">ENGAGE</div><div class="v">72.4%</div><div class="l">Consultation completion rate</div><div class="n">14.9% no-show &middot; 12.7% cancelled</div></div>
+    <div class="kpi"><div class="tag">QUALITY</div><div class="v">84.9%</div><div class="l">Consults with clinical notes</div><div class="n">ICD coded on 79.1%</div></div>
+    <div class="kpi alert"><div class="v">17.7%</div><div class="l">Lab results never reviewed by clinician</div><div class="n">62 of 350 uploaded results</div></div>
+    <div class="kpi alert"><div class="v">17.6%</div><div class="l">Referrals with no recorded outcome</div><div class="n">18 of 102 &middot; oldest open since wk 6</div></div>
+  </div>
+
+  <div class="grid">
+    <!-- SAFETY: the two open loops -->
+    <div class="panel">
+      <div class="pk">Patient safety &middot; closed-loop tracking</div>
+      <div class="ph">Two silent loops are open at the same ~18%</div>
+      <div class="loop" style="margin-top:10px">
+        <div class="lt"><span>Lab results reviewed by requesting clinician</span><span>62 unseen</span></div>
+        <div class="bar"><div class="ok" style="width:82.3%"></div><div class="bad" style="width:17.7%"></div></div>
+        <div class="barlab"><span>288 reviewed (82.3%)</span><span>62 never opened</span></div>
+      </div>
+      <div class="loop">
+        <div class="lt"><span>Referrals with a confirmed outcome</span><span>18 open</span></div>
+        <div class="bar"><div class="ok" style="width:82.4%"></div><div class="bad" style="width:17.6%"></div></div>
+        <div class="barlab"><span>84 resolved (82.4%)</span><span>18 no outcome on record</span></div>
+      </div>
+      <div class="loop">
+        <div class="lt"><span>Prescriptions dispensed</span><span>81 not picked up</span></div>
+        <div class="bar"><div class="ok" style="width:84.5%"></div><div class="bad" style="width:15.5%"></div></div>
+        <div class="barlab"><span>440 dispensed (84.5%)</span><span>15.5% undispensed</span></div>
+      </div>
+      <div class="anno">Stacked completion bars make the unclosed share unmissable. <b>Decision it supports:</b> whether to mandate result-acknowledgement and referral-receipt confirmation before a case can be closed.</div>
+    </div>
+
+    <!-- CLINICAL QUALITY -->
+    <div class="panel">
+      <div class="pk">Clinical quality &middot; documentation</div>
+      <div class="ph">Is the care auditable?</div>
+      <div class="doc">
+        <div class="meter">
+          <div class="ml"><span>Clinical notes entered</span><span>84.9%</span></div>
+          <div class="track"><div class="fill" style="width:84.9%;background:var(--teal)"></div></div>
+          <div class="small">GP 84.0% &middot; Nurse 87.2% &mdash; 122 completed consults have no note</div>
+        </div>
+        <div class="meter">
+          <div class="ml"><span>ICD diagnosis code entered</span><span>79.1%</span></div>
+          <div class="track"><div class="fill" style="width:79.1%;background:var(--amber)"></div></div>
+          <div class="small">GP 77.2% &middot; Nurse 83.9% &mdash; weakest documentation field</div>
+        </div>
+        <div class="meter">
+          <div class="ml"><span>Consultations reassigned</span><span>2.7%</span></div>
+          <div class="track"><div class="fill" style="width:2.7%;background:var(--green)"></div></div>
+          <div class="small">Low &mdash; routing is stable</div>
+        </div>
+      </div>
+      <div class="anno">Bars to 100% show the documentation deficit, not just the score. <b>Decision:</b> where to target clinician coaching &mdash; ICD coding first, GPs ahead of nurses.</div>
+    </div>
+
+    <!-- EQUITY: for whom -->
+    <div class="panel">
+      <div class="pk">Equity &middot; "and for whom?"</div>
+      <div class="ph">Reach is skewed at the front door</div>
+      <div class="eq">
+        <div class="eqrow">
+          <div class="er"><span>Platform registrants</span><span>60% rural</span></div>
+          <div class="stack"><div class="seg" style="width:60.1%;background:var(--teal)">Rural 60%</div><div class="seg" style="width:39.9%;background:var(--amber)">Urban 40%</div></div>
+        </div>
+        <div class="eqrow">
+          <div class="er"><span>Rwanda population</span><span>83% rural</span></div>
+          <div class="stack"><div class="seg" style="width:83%;background:#9cc4c4">Rural 83%</div><div class="seg" style="width:17%;background:#e7cda0">Urban 17%</div></div>
+        </div>
+        <div class="gap">
+          <span class="gv">73 pp</span> &nbsp;<b>insurance gate gap</b><br>
+          <span style="font-size:9.3px;color:var(--slate)">Uninsured patients complete registration just <b>18.5%</b> of the time vs <b>92%</b> for the insured &mdash; and only validated patients can book.</span>
+        </div>
+      </div>
+      <div class="anno">Side-by-side stacks expose under-reach against the population it serves. <b>Decision:</b> whether to add a provisional-access path for uninsured / unvalidated patients.</div>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:12px;grid-template-columns:1.35fr 2.02fr">
+    <!-- ADOPTION -->
+    <div class="panel">
+      <div class="pk">Platform health &middot; adoption</div>
+      <div class="ph">Weekly consultations booked</div>
+      <div class="spark">
+        <div class="b" style="height:3%"></div><div class="b" style="height:5%"></div><div class="b" style="height:8%"></div>
+        <div class="b" style="height:18%"></div><div class="b" style="height:16%"></div><div class="b" style="height:25%"></div>
+        <div class="b" style="height:27%"></div><div class="b" style="height:33%"></div><div class="b" style="height:43%"></div>
+        <div class="b" style="height:53%"></div><div class="b" style="height:80%"></div><div class="b" style="height:100%"></div>
+        <div class="b last" style="height:71%"></div>
+      </div>
+      <div class="sl"><span>Wk 1 &middot; 3</span><span>Wk 12 &middot; 235</span><span>Wk 13*</span></div>
+      <div class="anno">Steep growth is the context for everything else: the ~18% open loops are scaling with volume. *Wk 13 partial. <b>Decision:</b> fix loops now, before they compound.</div>
+    </div>
+
+    <!-- VERDICT STRIP -->
+    <div class="panel" style="background:#0f6e6e;color:#eafafa;border-color:#0a4f4f">
+      <div class="pk" style="color:#a9e0df">Governance read-out</div>
+      <div class="ph" style="color:#fff;font-size:13.5px;margin-bottom:9px">Quality where it is measured; safety where it is <span style="color:#ffd27a">not yet closed</span></div>
+      <div style="font-size:11px;line-height:1.55;color:#d6efee">
+        Care that <b style="color:#fff">reaches a clinician</b> is largely well-documented and promptly delivered (median lab turnaround 31h, prescription lag 16h). The risk is not in what we see &mdash; it is in the <b style="color:#ffd27a">handoffs we don&rsquo;t close</b>: a lab result no one opens, a referral no one confirms. Both fail silently, and the patient is the last to know.
+      </div>
+      <div class="anno" style="color:#a9e0df;border-top-color:#2a8f8f">Plain-language synthesis for non-clinical committee members. <b style="color:#cfeceb">Decision:</b> endorse closed-loop tracking as the Month 4 priority.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b>Excluded from this view:</b> median pharmacy dispensing lag and lab facility-level turnaround. These are operational-efficiency metrics that belong in the logistics / pharmacy operations report &mdash; they answer "how fast is the supply chain," not the committee&rsquo;s clinical-safety question, and including them would dilute the safety signal this board needs to act on.
+  </div>
+</body>
+</html>

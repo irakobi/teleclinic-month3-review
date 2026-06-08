@@ -1,0 +1,107 @@
+{
+  "data_quality": {
+    "fk_lab_consult_unmatched": 0,
+    "fk_rx_consult_unmatched": 0,
+    "fk_ref_consult_unmatched": 0,
+    "fk_fup_consult_unmatched": 0,
+    "noncompleted_rows": 307,
+    "noncompleted_with_diagnosis": 0,
+    "completed_missing_notes_pct": 15.1,
+    "completed_missing_notes_n": 122,
+    "completed_missing_icd_pct": 20.9,
+    "completed_missing_icd_n": 169,
+    "reg_complete_equals_validated": true,
+    "referrals_total": 102,
+    "referrals_authorised": 69,
+    "referrals_denied": 15,
+    "referrals_no_outcome": 18,
+    "referrals_no_outcome_pct": 17.6,
+    "open_referrals_have_datetime": 0,
+    "open_referrals_oldest_week": 6,
+    "musanze_patients": 21,
+    "musanze_consults": 6,
+    "musanze_first_week": 9,
+    "labs_total": 373,
+    "labs_not_uploaded_n": 23,
+    "lab_results_unviewed_n": 62,
+    "lab_results_unviewed_pct": 17.7,
+    "rx_not_dispensed_n": 81,
+    "rx_not_dispensed_pct": 15.5,
+    "consults_before_registration": 0,
+    "consults_by_unvalidated_patients": 0
+  },
+  "metrics": {
+    "M1_validation_passthrough_pct": 82.2,
+    "M1_registered": 1200,
+    "M1_validated": 987,
+    "M2_completion_rate_pct": 72.4,
+    "M2_noshow_pct": 14.9,
+    "M2_cancel_pct": 12.7,
+    "M2_booked": 1114,
+    "M2_completed": 807,
+    "M3_notes_pct": 84.9,
+    "M3_icd_pct": 79.1,
+    "M4_lab_review_rate_pct": 82.3,
+    "M4_unviewed_n": 62,
+    "M4_median_tat_h": 31.1,
+    "M5_referral_resolution_pct": 82.4,
+    "M5_open_referrals_n": 18,
+    "M5_auth_rate_of_known_pct": 82.1,
+    "M5_median_processing_h": 18.2,
+    "dispensing_rate_pct": 84.5,
+    "median_rx_lag_h": 15.7,
+    "followup_rate_pct": 16.1,
+    "active_clinicians": 41
+  },
+  "equity": {
+    "rural_share_registrants_pct": 60.1,
+    "urban_share_registrants_pct": 39.9,
+    "rural_representation_index": 0.72,
+    "urban_overrep_factor": 2.3,
+    "validation_by_scheme": {
+      "MMI": 89.9,
+      "RAMA": 92.5,
+      "RSSB-CBHI": 90.7,
+      "RSSB-Formal": 94.2,
+      "Uninsured": 18.5
+    },
+    "uninsured_validation_pct": 18.5,
+    "insured_avg_validation_pct": 91.8,
+    "insurance_completion_gap_pp": 73.3,
+    "util_per_patient": {
+      "Rural": 0.67,
+      "Urban": 0.67
+    },
+    "completion_rate_by_settlement": {
+      "Rural": 74.5,
+      "Urban": 69.5
+    },
+    "channel_by_settlement": {
+      "IremboApp": {
+        "Rural": 60.2,
+        "Urban": 57.6
+      },
+      "USSD": {
+        "Rural": 39.8,
+        "Urban": 42.4
+      }
+    }
+  },
+  "trends": {
+    "weekly_consults": {
+      "1": 3,
+      "2": 7,
+      "3": 12,
+      "4": 42,
+      "5": 37,
+      "6": 59,
+      "7": 63,
+      "8": 77,
+      "9": 102,
+      "10": 124,
+      "11": 187,
+      "12": 235,
+      "13": 166
+    }
+  }
+}
